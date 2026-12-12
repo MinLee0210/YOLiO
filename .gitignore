@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Local data, caches and run outputs (never committed)
+/data/
+/assets/
+/checkpoints/
+/results/
+/logs/
+queue_status.json
+queue.log
+*.onnx

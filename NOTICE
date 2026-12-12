@@ -1,0 +1,9 @@
+This project uses the following third-party component.
+
+EfficientSED
+  Source: https://github.com/theMoro/EfficientSED (commit e3449bfd1f4922b81d82410ed842653f462bfca8)
+  License: MIT
+  Copyright (c) 2024 Florian Schmid
+
+The frozen encoder checkpoint fmn10+tf-256_strong.pt is distributed by the
+EfficientSED project under its own terms; it is not included in this repository.

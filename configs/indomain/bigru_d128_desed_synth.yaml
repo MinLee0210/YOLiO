@@ -1,0 +1,42 @@
+# In-domain DESED (synthetic training split), BiGRU neck, d=128.
+# Source config of the paper run. Needs the feature cache named in cache_dir (see README).
+cache_dir: data/cache/desed_synth/v1
+train_split: train
+val_split: val
+test_split: null
+train_labels_file: data/cache/desed_synth/v1/classes.txt
+val_labels_file: data/cache/desed_synth/v1/classes.txt
+ancestor_aug: false
+episode_k: 0
+epochs: 100
+ckpt_every: 5
+eval_every: 5
+batch_size: 128
+accum_steps: 1
+lr: 0.001
+weight_decay: 0.001
+amp: true
+num_workers: 8
+persistent_workers: true
+prefetch_factor: 4
+pin_memory: true
+arch:
+  backbone: efficientsed_fmn10tf256
+  feat_fps: 25.0
+  out_fps: 25.0
+  head: frame
+  learned_queries: 411
+  d_model: 128
+  embed_dim: 128
+lr_scheduler: {type: cosine, t_max: 100, eta_min: 1.0e-5}
+early_stopping: {enabled: true, monitor: psds1, mode: max, patience: 6, min_delta: 0.001}
+data_on_device: true
+best_metric: psds1
+psds_every: 5
+psds_max_clips: 0
+eval_max_clips: 0
+event_max_clips: 0
+event_panel: false
+tie_breaker: frame_map
+loss:
+  mode: main

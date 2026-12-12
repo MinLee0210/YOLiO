@@ -1,0 +1,26 @@
+# Smoke test on the synthetic cache written by scripts/data/make_synthetic.py.
+cache_dir: data/cache/synthetic/v0
+train_split: train
+val_split: val
+test_split: null
+episode_k: 0
+partial_sources: []
+epochs: 2
+eval_every: 1
+batch_size: 16
+lr: 0.001
+weight_decay: 0.001
+num_workers: 0
+amp: false
+data_on_device: false
+best_metric: frame_map
+psds_every: 0
+early_stopping: {enabled: false}
+arch:
+  head: frame
+  learned_queries: 12
+  d_model: 32
+  embed_dim: 32
+  neck: bigru
+loss:
+  mode: main

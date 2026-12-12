@@ -1,0 +1,11 @@
+# AudioSet-Strong heads: 3 configs x 3 seeds.
+# name<TAB>config<TAB>seed
+audioset_bigru_d128_s0	configs/audioset_strong/bigru_d128.yaml	0
+audioset_bigru_d128_s1	configs/audioset_strong/bigru_d128.yaml	1
+audioset_bigru_d128_s2	configs/audioset_strong/bigru_d128.yaml	2
+audioset_bigru_d256_s0	configs/audioset_strong/bigru_d256.yaml	0
+audioset_bigru_d256_s1	configs/audioset_strong/bigru_d256.yaml	1
+audioset_bigru_d256_s2	configs/audioset_strong/bigru_d256.yaml	2
+audioset_transformer_d128_s0	configs/audioset_strong/transformer_d128.yaml	0
+audioset_transformer_d128_s1	configs/audioset_strong/transformer_d128.yaml	1
+audioset_transformer_d128_s2	configs/audioset_strong/transformer_d128.yaml	2

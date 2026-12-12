@@ -1,0 +1,50 @@
+[project]
+name = "yolio"
+version = "0.1.0"
+description = "YOLiO: a frozen audio encoder with a small query-based head for sound event detection"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    # pandas 3 returns read-only arrays that sed-scores-eval cannot take.
+    "pandas<3",
+    "pyyaml>=6.0.1",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "sed-scores-eval>=0.0.4",
+    "setuptools<81",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+# Audio decoding for the feature-cache builders (scripts/data/*).
+audio = [
+    "librosa>=0.10",
+    "soundfile>=0.12",
+]
+# AudioSet-Strong parquet shards (scripts/data/fetch_as_strong.py, cache_as_strong.py).
+audioset = [
+    "pyarrow>=15",
+    "huggingface_hub>=0.26",
+]
+# Frozen EfficientSED fmn10+tf256 feature extraction (scripts/data/efficientsed_features.py).
+# torchaudio/torchvision must match the installed torch build.
+efficientsed = [
+    "torchaudio>=2.2",
+    "torchvision>=0.17",
+    "rotary-embedding-torch>=0.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint.per-file-ignores]
+# scripts/*.py run standalone (not `python -m`), so they need sys.path
+# patched with the repo root before their src.* imports resolve.
+"scripts/**/*.py" = ["E402"]
