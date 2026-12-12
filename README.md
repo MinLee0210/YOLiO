@@ -6,13 +6,14 @@ only a small head is trained: an input projection, a two-layer bidirectional GRU
 or a Transformer neck, and one learned query per class that is scored against
 every frame by cosine similarity.
 
-![YOLiO on one clip: a frozen encoder, a BiGRU head and one learned query per class](docs/yolio_system.png)
+![YOLiO on one clip: a frozen encoder, a Transformer head and one learned query per class](docs/yolio_system.png)
 
-*The released BiGRU head on one clip (synthetic signals, 16 of 250 frames
+*The released Transformer head on one clip (synthetic signals, 16 of 250 frames
 drawn). A frozen encoder turns the waveform into frame vectors `f_t`. Only the
-dashed region is trained: the BiGRU gives an embedding `z_t` per frame, and each
-class owns a query `q_c` whose cosine with `z_t` is the score `s_c(t)`. Bars
-under each curve are the events above the threshold.*
+dashed region is trained: the Transformer gives an embedding `z_t` per frame (the
+arcs show the attention links of one frame), and each class owns a query `q_c`
+whose cosine with `z_t` is the score `s_c(t)`. Bars under each curve are the
+events above the threshold.*
 
 This repository contains the code for the paper *Listening with a Frozen
 Encoder: A Query-Based Head for Sound Event Detection*: feature caching,
@@ -27,10 +28,16 @@ EfficientSED:
 
 ```bash
 pip install -U huggingface_hub
-hf auth login    # only while the model repository is private
 hf download minhleduc/YOLiO-v0 --local-dir yolio-v0
 pip install -r yolio-v0/requirements.txt
 python yolio-v0/inference.py my_audio.wav
+```
+
+That downloads the default model, the Transformer head with d = 256 (also tag
+`transformer`). The bidirectional GRU head with d = 256 is kept under tag `bigru`:
+
+```bash
+hf download minhleduc/YOLiO-v0 --revision bigru --local-dir yolio-v0-bigru
 ```
 
 The rest of this page is for training and evaluating heads.
@@ -202,6 +209,7 @@ mean ± s.d. over repeated runs; PSDS1 with alpha_ST = 0):
 | Head | Trainable parameters | PSDS1 | Event-F1 |
 |---|---:|---:|---:|
 | EfficientSED head (published encoder head) | n/r | 44.18 | 7.08 |
+| Transformer, d = 256 | 0.63M | 43.30 ± 0.38 | 15.83 ± 0.32 |
 | BiGRU, d = 256 | 0.83M | 42.30 ± 0.07 | 15.07 ± 0.24 |
 | BiGRU, d = 128 | 0.25M | 41.40 ± 0.19 | 13.80 ± 0.31 |
 | Transformer, d = 128 | 0.24M | 41.71 ± 0.17 | 15.29 ± 0.31 |
