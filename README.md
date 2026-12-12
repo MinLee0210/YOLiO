@@ -6,6 +6,14 @@ only a small head is trained: an input projection, a two-layer bidirectional GRU
 or a Transformer neck, and one learned query per class that is scored against
 every frame by cosine similarity.
 
+![YOLiO on one clip: a frozen encoder, a BiGRU head and one learned query per class](docs/yolio_system.png)
+
+*The released BiGRU head on one clip (synthetic signals, 16 of 250 frames
+drawn). A frozen encoder turns the waveform into frame vectors `f_t`. Only the
+dashed region is trained: the BiGRU gives an embedding `z_t` per frame, and each
+class owns a query `q_c` whose cosine with `z_t` is the score `s_c(t)`. Bars
+under each curve are the events above the threshold.*
+
 This repository contains the code for the paper *Listening with a Frozen
 Encoder: A Query-Based Head for Sound Event Detection*: feature caching,
 head training with a sigmoid focal loss, and evaluation with PSDS1 and
